@@ -1,5 +1,7 @@
 # FlatList `maintainVisibleContentPosition` crash: "Invalid cells around viewport"
 
+Upstream issue: https://github.com/react/react-native/issues/61166
+
 Reproducer for a crash in `VirtualizedList` on `react-native@0.89.1` (also seen on 0.88.1).
 
 With `maintainVisibleContentPosition={{minIndexForVisible: 2}}`, if the render window lies wholly before the anchor item and rows are removed in front of the anchor (and the item count changes), `getDerivedStateFromProps` shifts the window to a negative range. `_constrainToItemCount` clamps `first` but not `last`, and `_createRenderMask` throws:
